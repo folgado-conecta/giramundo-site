@@ -56,8 +56,8 @@
     { t: 'Pagode na Praça, 2ª edição', info: 'Praça José Negreiros (Praça do Catumbi), Floriano. Apoio de produção: GM Produções e Serviços. Realização: LIESF.', data: '2026-12-13', hora: '16:00' }
   ];
 
-  // Fotos que passam durante a contagem 3, 2, 1 da abertura (3 imagens, mini)
-  var ABERTURA_FOTOS = ['img/teatro/doroteia-noiva-mini.webp', 'img/danca/danca-bacias-perto-mini.webp', 'img/teatro/doroteia-cena-2-mini.webp'];
+  // Fotos que passam durante a contagem 3, 2, 1 da abertura (3 imagens verticais, em alta qualidade)
+  var ABERTURA_FOTOS = ['img/abertura/ab-1.webp', 'img/abertura/ab-2.webp', 'img/abertura/ab-3.webp'];
 
   // Opções do pedido de orçamento
   var SERVICOS = ['Espetáculo de teatro', 'Aulas de teatro', 'Recreação infantil', 'Produção de evento', 'Cinema e vídeo', 'Outro assunto'];

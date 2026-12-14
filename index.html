@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giramundo Produções e Serviços | Formação, produção e serviço artístico em Floriano, PI</title>
+<meta name="description" content="Giramundo Produções e Serviços: onde a arte ganha movimento. Teatro, cinema, aulas, recreação infantil e apoio a eventos em Floriano, Piauí.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#1f78c1">
+<!-- DOMÍNIO: quando o .com.br estiver registrado, trocar as URLs abaixo e acrescentar <link rel="canonical"> -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Giramundo Produções e Serviços">
+<meta property="og:title" content="Giramundo Produções e Serviços">
+<meta property="og:description" content="Onde a arte ganha movimento. Formação, produção e serviço artístico em Floriano, Piauí.">
+<meta property="og:image" content="https://folgado-conecta.github.io/giramundo-site/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Giramundo Produções e Serviços">
+<meta name="twitter:description" content="Onde a arte ganha movimento. Formação, produção e serviço artístico em Floriano, Piauí.">
+<meta name="twitter:image" content="https://folgado-conecta.github.io/giramundo-site/og.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"Giramundo Produções e Serviços","description":"Formação, produção e serviço artístico. Onde a arte ganha movimento.","logo":"https://folgado-conecta.github.io/giramundo-site/img/logo/logo-gm.webp","address":{"@type":"PostalAddress","addressLocality":"Floriano","addressRegion":"PI","addressCountry":"BR"},"sameAs":["https://www.instagram.com/giramundo_pi/"]}
+</script>
+</head>
+<body>
+
+<!-- ABERTURA INTERATIVA -->
+<div id="abertura" aria-label="Abertura do site">
+  <div class="ab-blocos" aria-hidden="true">
+    <i class="bl b1"></i><i class="bl b2"></i><i class="bl b3"></i><i class="bl b4"></i><i class="bl b5"></i><i class="bl b6"></i>
+  </div>
+  <div class="ab-centro">
+    <img class="ab-logo" src="img/logo/logo-gm.webp" width="180" height="180" alt="Logo da Giramundo Produções e Serviços">
+    <p class="ab-nome">Giramundo</p>
+    <p class="ab-sub">Onde a arte ganha movimento</p>
+    <p class="ab-dica">Toque na tela para soltar confete</p>
+    <button class="ab-entrar" type="button" id="abEntrar">Entrar no site</button>
+  </div>
+  <button class="ab-pular" type="button" id="abPular">Pular</button>
+</div>
+<canvas id="confete" aria-hidden="true"></canvas>
+
+<!-- TOPO -->
+<header class="topo" id="topo">
+  <a class="marca" href="#inicio" aria-label="Giramundo, início">
+    <img src="img/logo/logo-gm.webp" width="44" height="44" alt="">
+    <span>Giramundo</span>
+  </a>
+  <nav class="nav-desk" aria-label="Principal">
+    <a href="#quem">Quem somos</a>
+    <a href="#fazemos">O que fazemos</a>
+    <a href="#trabalhos">Trabalhos</a>
+    <a href="#agenda">Agenda</a>
+    <a class="btn-mini" href="#orcamento">Pedir orçamento</a>
+  </nav>
+  <button class="burger" id="burger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <i class="mf m1"></i><i class="mf m2"></i><i class="mf m3"></i>
+  <nav aria-label="Menu do celular">
+    <a href="#quem">Quem somos</a>
+    <a href="#fazemos">O que fazemos</a>
+    <a href="#trabalhos">Trabalhos</a>
+    <a href="#agenda">Agenda</a>
+    <a href="#orcamento">Pedir orçamento</a>
+  </nav>
+</div>
+
+<main>
+
+<!-- INÍCIO -->
+<section class="hero" id="inicio">
+  <i class="forma f-c"></i><i class="forma f-t"></i><i class="forma f-q"></i>
+  <div class="hero-txt">
+    <p class="kicker">Giramundo Produções e Serviços</p>
+    <h1>Onde a arte<br>ganha <em>movimento</em>.</h1>
+    <p class="lead">Formação, produção e serviço artístico em Floriano, Piauí.</p>
+    <div class="hero-btns">
+      <a class="btn btn-claro" href="#orcamento" data-whats-btn>Pedir orçamento</a>
+      <a class="btn btn-borda" href="#trabalhos">Ver trabalhos</a>
+    </div>
+  </div>
+  <div class="mosaico" aria-hidden="true">
+    <img class="mo mo1" src="img/teatro/doroteia-cena-1-mini.webp" width="420" height="470" alt="" fetchpriority="high">
+    <img class="mo mo2" src="img/aulas/palhaco-jeje-mini.webp" width="420" height="493" alt="">
+    <img class="mo mo3" src="img/eventos/dia-nordestino-mini.webp" width="420" height="447" alt="">
+  </div>
+</section>
+
+<!-- QUEM SOMOS -->
+<section class="sec" id="quem">
+  <div class="cx duas">
+    <div class="rev">
+      <p class="kicker azul">Quem somos</p>
+      <h2>Arte que sai do palco e <em>vai ao encontro</em> do público.</h2>
+      <blockquote class="cit">
+        <p>Ser artista de teatro é se entregar de corpo e alma. É viver muitas vidas, emprestar a própria voz a tantos personagens e, a cada espetáculo, criar um encontro único com o público.</p>
+        <cite>Texto publicado no Instagram da Giramundo, no Dia do Artista de Teatro</cite>
+      </blockquote>
+    </div>
+    <div class="rev">
+      <div class="aberto">
+        <b>Espaço aberto: nossa história</b>
+        <span>Ano de fundação, quem começou, como o grupo nasceu e o que move a Giramundo. Texto a combinar com a cliente.</span>
+      </div>
+      <p class="mini-tit">Projetos ligados ao perfil</p>
+      <ul class="chips-proj">
+        <li><a href="https://www.instagram.com/cinemanaestrada/" rel="noopener" target="_blank">@cinemanaestrada</a></li>
+        <li><a href="https://www.instagram.com/vozesdopiaui/" rel="noopener" target="_blank">@vozesdopiaui</a></li>
+        <li><a href="https://www.instagram.com/flordomandacaruofilme/" rel="noopener" target="_blank">@flordomandacaruofilme</a></li>
+      </ul>
+      <p class="nota">Descrição de cada projeto: espaço aberto.</p>
+    </div>
+  </div>
+</section>
+
+<!-- O QUE FAZEMOS -->
+<section class="sec sec-escura" id="fazemos">
+  <div class="cx">
+    <p class="kicker">O que fazemos</p>
+    <h2>Formação, produção e serviço.</h2>
+    <div class="eixos">
+      <article class="eixo rev" data-filtro="aulas">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 18 24 9l18 9-18 9z" fill="#fff"/><path d="M14 24v8c0 3 5 6 10 6s10-3 10-6v-8l-10 5z" fill="#ffc93c"/></svg>
+        <h3>Formação</h3>
+        <ul>
+          <li>Aulas de teatro</li>
+          <li class="ab">Outras turmas e oficinas: espaço aberto</li>
+        </ul>
+        <button type="button" class="ver" data-filtro="aulas">Ver aulas</button>
+      </article>
+      <article class="eixo rev" data-filtro="teatro">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 8h18v14a9 9 0 0 1-18 0z" fill="#fff"/><path d="M22 20h18v14a9 9 0 0 1-18 0z" fill="#ffc93c"/><circle cx="14" cy="16" r="1.8" fill="#1f78c1"/><circle cx="20" cy="16" r="1.8" fill="#1f78c1"/><circle cx="29" cy="28" r="1.8" fill="#1f78c1"/><circle cx="35" cy="28" r="1.8" fill="#1f78c1"/></svg>
+        <h3>Produção</h3>
+        <ul>
+          <li>Espetáculos de teatro, como Doroteia</li>
+          <li>Cinema: Flor do Mandacaru, um filme nordestino</li>
+          <li>Apoio de produção em eventos</li>
+        </ul>
+        <button type="button" class="ver" data-filtro="teatro">Ver espetáculos</button>
+      </article>
+      <article class="eixo rev" data-filtro="infantil">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="26" r="13" fill="#fff"/><circle cx="24" cy="26" r="4" fill="#ff6b4a"/><path d="M10 14c2-7 8-9 14-5 6-4 12-2 14 5-8-3-20-3-28 0z" fill="#ffc93c"/></svg>
+        <h3>Serviço</h3>
+        <ul>
+          <li>Recreação infantil com o Palhaço Jejê</li>
+          <li>Produção e apoio de eventos</li>
+          <li class="ab">Lista completa de serviços: espaço aberto</li>
+        </ul>
+        <button type="button" class="ver" data-filtro="infantil">Ver recreação</button>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- TRABALHOS -->
+<section class="sec" id="trabalhos">
+  <div class="cx">
+    <p class="kicker azul">Trabalhos</p>
+    <h2>O que já foi ao ar, ao palco e à praça.</h2>
+
+    <article class="destaque rev" id="destaque">
+      <img src="img/teatro/doroteia-cena-2.webp" width="828" height="930" alt="Cena do espetáculo Doroteia, no palco do Espaço Cultural Maria Bonita" loading="lazy" decoding="async" data-abre="destaque">
+      <div class="dest-txt">
+        <p class="selo">Espetáculo de teatro</p>
+        <h3>Doroteia</h3>
+        <p class="de">de Nelson Rodrigues</p>
+        <p>Nelson Rodrigues expõe as contradições da condição humana, tensiona os valores morais e revela aquilo que muitas vezes se esconde por trás das convenções sociais. O espetáculo é marcado pelo conflito entre desejo, culpa, repressão e aparência.</p>
+        <blockquote class="cit peq">
+          <p>É sempre gratificante ver o teatro vivo, provocando sentimentos e proporcionando encontros entre artistas e público.</p>
+          <cite>Do texto publicado no Instagram da Giramundo sobre o espetáculo (autoria a confirmar)</cite>
+        </blockquote>
+        <ul class="fatos">
+          <li><b>Onde</b> Teatro Maria Bonita, Floriano</li>
+          <li><b>Ingresso na temporada</b> R$ 30,00, conforme o cartaz</li>
+          <li class="ab"><b>Datas, ano, elenco e ficha técnica</b> espaço aberto</li>
+        </ul>
+        <div class="dest-btns">
+          <button class="btn btn-azul" type="button" id="btnDestFotos">Ver fotos do espetáculo</button>
+          <button class="btn btn-borda-az" type="button" id="btnDestDocs">Ver cartaz e programa</button>
+        </div>
+      </div>
+    </article>
+
+    <div class="filtros" id="filtros" role="group" aria-label="Filtrar trabalhos"></div>
+    <div class="galeria" id="galeria" aria-live="polite"></div>
+
+    <h3 class="sub">Vídeos</h3>
+    <div class="videos" id="videos"></div>
+  </div>
+</section>
+
+<!-- AGENDA -->
+<section class="sec sec-clara" id="agenda">
+  <div class="cx">
+    <p class="kicker azul">Agenda</p>
+    <h2>Próximas datas.</h2>
+    <div class="agenda" id="agendaCx"></div>
+  </div>
+</section>
+
+<!-- ORÇAMENTO -->
+<section class="sec sec-azul" id="orcamento">
+  <i class="forma f-c2"></i><i class="forma f-q2"></i>
+  <div class="cx duas">
+    <div class="rev">
+      <p class="kicker">Pedir orçamento</p>
+      <h2>Conte o que você precisa. A gente conversa.</h2>
+      <p class="lead">Escolha o que procura, preencha o que quiser e a mensagem já sai pronta para o WhatsApp.</p>
+      <div class="redes">
+        <a class="btn btn-borda" id="linkInsta" href="https://www.instagram.com/giramundo_pi/" rel="noopener" target="_blank">Ver o Instagram @giramundo_pi</a>
+      </div>
+    </div>
+    <form class="form rev" id="form" onsubmit="return false" autocomplete="off">
+      <fieldset>
+        <legend>Eu preciso de</legend>
+        <div class="opcoes" id="opcoes"></div>
+      </fieldset>
+      <label>Seu nome<input type="text" id="fNome" maxlength="60" placeholder="Como podemos te chamar"></label>
+      <label>Cidade<input type="text" id="fCidade" maxlength="60" placeholder="Onde vai ser"></label>
+      <label>Data aproximada<input type="text" id="fData" maxlength="40" placeholder="Ex.: fim de março"></label>
+      <p class="previa-tit">Sua mensagem</p>
+      <p class="previa" id="previa"></p>
+      <a class="btn btn-amarelo" id="btnWhats" href="#orcamento" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+      <p class="nota-w" id="notaW" hidden>O número do WhatsApp ainda vai entrar aqui. Enquanto isso, chame pelo Instagram.</p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="rodape">
+  <div class="cx rod-grade">
+    <div>
+      <img src="img/logo/logo-gm.webp" width="64" height="64" alt="" loading="lazy">
+      <p class="rod-nome">Giramundo Produções e Serviços</p>
+      <p>Formação, produção e serviço. Onde a arte ganha movimento.</p>
+    </div>
+    <div>
+      <p class="rod-tit">Contato</p>
+      <p>Floriano, Piauí</p>
+      <p><a href="https://www.instagram.com/giramundo_pi/" rel="noopener" target="_blank">@giramundo_pi</a></p>
+      <p class="ab">WhatsApp e e-mail: espaço aberto</p>
+      <p class="ab">CNPJ: espaço aberto</p>
+    </div>
+  </div>
+  <p class="rod-fim">Giramundo Produções e Serviços. Todos os direitos reservados.</p>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Visualizador de imagens" hidden>
+  <button class="lb-x" id="lbX" type="button" aria-label="Fechar">&times;</button>
+  <button class="lb-s lb-e" id="lbE" type="button" aria-label="Anterior">&#8249;</button>
+  <figure>
+    <img id="lbImg" alt="">
+    <figcaption><b id="lbT"></b><span id="lbL"></span><small id="lbN"></small></figcaption>
+  </figure>
+  <button class="lb-s lb-d" id="lbD" type="button" aria-label="Próxima">&#8250;</button>
+</div>
+
+<script src="app.js" defer></script>
+</body>
+</html>

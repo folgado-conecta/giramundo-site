@@ -326,3 +326,18 @@ body{background:#0b1620;color:#e8f1f8}
 .nav-desk a:hover{color:var(--am)}
 .btn-mini{background:var(--ci);color:#07101a!important}
 .burger span{background:#fff}
+
+/* mosaico fixo e mais bonito no celular */
+.mo{touch-action:auto;cursor:pointer}
+.dica-arrasta{display:none}
+.mosaico{height:410px;max-width:430px;width:100%;margin:6px auto 0}
+.mo{width:50%}
+.mo1{left:0;top:46px;transform:rotate(-7deg)}
+.mo2{left:25%;top:84px;transform:rotate(3deg)}
+.mo3{right:0;top:6px;transform:rotate(8deg)}
+.hero{min-height:auto;padding-bottom:44px;gap:26px}
+.hero h1{font-size:clamp(2.5rem,12.5vw,3.4rem)}
+.hero-btns .btn{flex:1 1 150px}
+@media(min-width:760px){.mosaico{height:520px;max-width:none;margin:0}.mo{width:46%}.mo1{left:3%;top:10px}.mo2{left:30%;top:120px}.mo3{right:2%;top:0}.hero{min-height:100svh;padding-bottom:60px}.hero-btns .btn{flex:0 0 auto}}
+.hero-btns .btn{white-space:nowrap;padding:14px 16px;font-size:.95rem}
+@media(min-width:760px){.hero-btns .btn{padding:15px 28px;font-size:1rem}}

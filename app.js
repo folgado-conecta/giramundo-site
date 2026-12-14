@@ -132,7 +132,7 @@
     var cont = $('#abCont'), num = $('#abNum'), foto = $('#abFoto'), varre = $('#abVarre');
     num.textContent = n; num.classList.remove('pop'); void num.offsetWidth; num.classList.add('pop');
     var src = ABERTURA_FOTOS[3 - n];
-    if (src) { var nova = foto.cloneNode(); nova.src = src; foto.parentNode.replaceChild(nova, foto); nova.id = 'abFoto'; }
+    if (src) { var nova = foto.cloneNode(); nova.src = src; foto.parentNode.replaceChild(nova, foto); nova.id = 'abFoto'; cont.style.setProperty('--fundo', 'url(' + src + ')'); }
     var t0 = performance.now();
     (function passo(t) { var p = Math.min(1, (t - t0) / 800); varre.style.setProperty('--p', (p * 360) + 'deg'); if (p < 1 && !abFim) requestAnimationFrame(passo); })(t0);
     abFlash();

@@ -399,3 +399,11 @@ button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .cont div{background:var(--ci);color:#0b1620}
 .ev-como{margin-top:8px}
 .ev-como[disabled]{opacity:.5;cursor:default;pointer-events:none}
+
+/* Abertura em tela larga (computador): foto inteira, sem cortar, com o fundo desfocado da mesma foto */
+.ab-cont::before{content:"";position:absolute;inset:-15%;background:var(--fundo) center/cover no-repeat;filter:blur(28px) brightness(.55) saturate(1.1);display:none}
+@media (min-aspect-ratio:1/1){
+  .ab-cont::before{display:block}
+  .ab-foto{object-fit:contain;inset:9% 0;height:82%;animation-name:empurraL}
+}
+@keyframes empurraL{from{transform:scale(1.03)}to{transform:scale(1)}}

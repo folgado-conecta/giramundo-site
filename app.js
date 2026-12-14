@@ -11,18 +11,25 @@
   // com DDD e país. Exemplo: '5589999999999'. Vazio = botão mostra "em breve".
   var CONTATO = { whatsapp: '', instagram: 'giramundo_pi' };
 
-  // Fotos e artes da galeria. c = categoria: teatro, cinema, eventos, infantil, aulas
+  // Fotos e artes da galeria. c = categoria: teatro, danca, cinema, eventos, infantil, aulas
   var FOTOS = [
     { t: 'Doroteia', c: 'teatro', src: 'img/teatro/doroteia-cena-1.webp', mini: 'img/teatro/doroteia-cena-1-mini.webp', w: 420, h: 470, alt: 'Três atrizes em cena de Doroteia', leg: 'Doroteia, de Nelson Rodrigues' },
-    { t: 'Palhaço Jejê', c: 'infantil', src: 'img/aulas/palhaco-jeje.webp', mini: 'img/aulas/palhaco-jeje-mini.webp', w: 420, h: 493, alt: 'Palhaço Jejê com figurino colorido', leg: 'Palhaço Jejê, no Mês das Crianças' },
-    { t: 'Dia do Nordestino', c: 'eventos', src: 'img/eventos/dia-nordestino.webp', mini: 'img/eventos/dia-nordestino-mini.webp', w: 420, h: 447, alt: 'Dançarina de saia rodada em arte do Dia do Nordestino', leg: 'Dia do Nordestino, 8 de outubro' },
+    { t: 'Palhaço Jejê', c: 'infantil', src: 'img/aulas/palhaco-jeje.webp', mini: 'img/aulas/palhaco-jeje-mini.webp', w: 420, h: 557, alt: 'Palhaço Jejê com figurino colorido', leg: 'Palhaço Jejê, no Mês das Crianças' },
+    { t: 'Dia do Nordestino', c: 'eventos', src: 'img/eventos/dia-nordestino.webp', mini: 'img/eventos/dia-nordestino-mini.webp', w: 420, h: 523, alt: 'Dançarina de saia rodada em arte do Dia do Nordestino', leg: 'Dia do Nordestino, 8 de outubro' },
     { t: 'Doroteia, em cena', c: 'teatro', src: 'img/teatro/doroteia-cena-2.webp', mini: 'img/teatro/doroteia-cena-2-mini.webp', w: 420, h: 472, alt: 'Cena de Doroteia no palco', leg: 'Doroteia, Espaço Cultural Maria Bonita' },
     { t: 'Pagode na Praça', c: 'eventos', src: 'img/eventos/pagode-na-praca.webp', mini: 'img/eventos/pagode-na-praca-mini.webp', w: 420, h: 427, alt: 'Cartaz do Pagode na Praça, 2ª edição', leg: 'Pagode na Praça, 2ª edição. Apoio de produção: GM Produções e Serviços. Realização: LIESF.' },
     { t: 'Doroteia, no palco', c: 'teatro', src: 'img/teatro/doroteia-equipe.webp', mini: 'img/teatro/doroteia-equipe-mini.webp', w: 420, h: 316, alt: 'Grupo reunido no palco após Doroteia', leg: 'Doroteia, no palco' },
-    { t: 'Dia do Artista de Teatro', c: 'eventos', src: 'img/eventos/dia-artista-teatro.webp', mini: 'img/eventos/dia-artista-teatro-mini.webp', w: 420, h: 514, alt: 'Arte do Dia do Artista de Teatro, com dois atores de chapéu de couro', leg: 'Dia do Artista de Teatro, 19 de agosto. A cortina se abre, e a vida vira arte.' },
+    { t: 'Dia do Artista de Teatro', c: 'eventos', src: 'img/eventos/dia-artista-teatro.webp', mini: 'img/eventos/dia-artista-teatro-mini.webp', w: 420, h: 513, alt: 'Arte do Dia do Artista de Teatro, com dois atores de chapéu de couro', leg: 'Dia do Artista de Teatro, 19 de agosto. A cortina se abre, e a vida vira arte.' },
     { t: 'Doroteia, cena escura', c: 'teatro', src: 'img/teatro/doroteia-cena-3.webp', mini: 'img/teatro/doroteia-cena-3-mini.webp', w: 420, h: 472, alt: 'Cena de Doroteia com luz baixa no palco', leg: 'Doroteia, Espaço Cultural Maria Bonita' },
     { t: 'Doroteia, elenco', c: 'teatro', src: 'img/teatro/doroteia-elenco.webp', mini: 'img/teatro/doroteia-elenco-mini.webp', w: 420, h: 469, alt: 'Elenco de Doroteia lado a lado no palco', leg: 'Doroteia, elenco no palco' },
     { t: 'Flor do Mandacaru', c: 'cinema', src: 'img/cinema/flor-do-mandacaru.webp', mini: 'img/cinema/flor-do-mandacaru-mini.webp', w: 275, h: 363, alt: 'Cartaz do filme Flor do Mandacaru', leg: 'Flor do Mandacaru, um filme nordestino' },
+    { t: 'Doroteia, a noiva', c: 'teatro', src: 'img/teatro/doroteia-noiva.webp', mini: 'img/teatro/doroteia-noiva-mini.webp', w: 420, h: 558, alt: 'Atriz de véu e vestido branco sentada de costas em um banco, sob um foco de luz', leg: 'Doroteia, Espaço Cultural Maria Bonita' },
+    { t: 'Dança das lavadeiras', c: 'danca', src: 'img/danca/danca-lavadeiras-palco.webp', mini: 'img/danca/danca-lavadeiras-palco-mini.webp', w: 420, h: 279, alt: 'Grupo de dançarinas com bacias na mão em palco aberto, à noite', leg: 'Dança das lavadeiras' },
+    { t: 'Dança das lavadeiras, de perto', c: 'danca', src: 'img/danca/danca-bacias-perto.webp', mini: 'img/danca/danca-bacias-perto-mini.webp', w: 420, h: 279, alt: 'Dançarinas carregando bacias de alumínio sobre a cabeça', leg: 'Dança das lavadeiras' },
+    { t: 'Dança, saia rodada', c: 'danca', src: 'img/danca/danca-saia-branca.webp', mini: 'img/danca/danca-saia-branca-mini.webp', w: 420, h: 279, alt: 'Dançarina de saia branca rodada no palco', leg: 'Dança das lavadeiras' },
+    { t: 'Dança, renda amarela', c: 'danca', src: 'img/danca/danca-renda-amarela.webp', mini: 'img/danca/danca-renda-amarela-mini.webp', w: 420, h: 279, alt: 'Dançarina sentada com uma renda amarela sobre uma bacia', leg: 'Dança das lavadeiras' },
+    { t: 'Dança, retrato', c: 'danca', src: 'img/danca/danca-retrato.webp', mini: 'img/danca/danca-retrato-mini.webp', w: 420, h: 279, alt: 'Dançarina de lenço florido com renda amarela ao fundo', leg: 'Dança das lavadeiras' },
+    { t: 'Dança, bacias no alto', c: 'danca', src: 'img/danca/danca-bacias-alto.webp', mini: 'img/danca/danca-bacias-alto-mini.webp', w: 420, h: 279, alt: 'Dançarinas enfileiradas com bacias erguidas no palco', leg: 'Dança das lavadeiras' },
     // Espaços abertos (sem arquivo ainda):
     { t: 'Aulas de teatro', c: 'aulas', src: '' },
     { t: 'Cinema: cenas e bastidores', c: 'cinema', src: '' }
@@ -54,7 +61,7 @@
 
   /* ===================================================================== */
 
-  var CAT_NOME = { teatro: 'Teatro', cinema: 'Cinema', eventos: 'Eventos e datas', infantil: 'Infantil', aulas: 'Aulas' };
+  var CAT_NOME = { teatro: 'Teatro', danca: 'Dança', cinema: 'Cinema', eventos: 'Eventos e datas', infantil: 'Infantil', aulas: 'Aulas' };
   var CONFETE_CORES = ['#ffc93c', '#ff6b4a', '#3aa9d6', '#ffffff', '#1f78c1'];
   var reduzido = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 

@@ -56,6 +56,9 @@
     { t: 'Pagode na Praça, 2ª edição', info: 'Praça José Negreiros (Praça do Catumbi), Floriano. Apoio de produção: GM Produções e Serviços. Realização: LIESF.', data: '2026-12-13', hora: '16:00' }
   ];
 
+  // Fotos que passam durante a contagem 3, 2, 1 da abertura (3 imagens, mini)
+  var ABERTURA_FOTOS = ['img/teatro/doroteia-noiva-mini.webp', 'img/danca/danca-bacias-perto-mini.webp', 'img/teatro/doroteia-cena-2-mini.webp'];
+
   // Opções do pedido de orçamento
   var SERVICOS = ['Espetáculo de teatro', 'Aulas de teatro', 'Recreação infantil', 'Produção de evento', 'Cinema e vídeo', 'Outro assunto'];
 
@@ -98,27 +101,53 @@
     if (pecas.length) requestAnimationFrame(anima); else { rodando = false; cx2.clearRect(0, 0, cv.width, cv.height); }
   }
 
-  /* ---------- abertura ---------- */
-  var ab = $('#abertura'), abTimer;
+  /* ---------- abertura: claquete, contagem sobre fotos, logo se montando ---------- */
+  var ab = $('#abertura'), abTimers = [], abFim = false;
+  function abAgenda(fn, ms) { abTimers.push(setTimeout(fn, ms)); }
+  function abFlash() { var f = $('#abFlash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); }
   function fechaAbertura() {
-    clearTimeout(abTimer);
+    if (abFim) return; abFim = true;
+    abTimers.forEach(clearTimeout);
     ab.classList.add('fim');
     document.body.style.overflow = '';
-    setTimeout(function () { ab.style.display = 'none'; }, 600);
+    setTimeout(function () { ab.style.display = 'none'; }, 700);
     try { sessionStorage.setItem('gm-abertura', '1'); } catch (e) {}
+  }
+  function abNumero(n) {
+    var cont = $('#abCont'), num = $('#abNum'), foto = $('#abFoto'), varre = $('#abVarre');
+    num.textContent = n; num.classList.remove('pop'); void num.offsetWidth; num.classList.add('pop');
+    var src = ABERTURA_FOTOS[3 - n];
+    if (src) { var nova = foto.cloneNode(); nova.src = src; foto.parentNode.replaceChild(nova, foto); nova.id = 'abFoto'; }
+    var t0 = performance.now();
+    (function passo(t) { var p = Math.min(1, (t - t0) / 800); varre.style.setProperty('--p', (p * 360) + 'deg'); if (p < 1 && !abFim) requestAnimationFrame(passo); })(t0);
+    abFlash();
+  }
+  function abMonta() {
+    var nome = $('#abNome'), txt = 'Giramundo';
+    nome.textContent = '';
+    for (var i = 0; i < txt.length; i++) { var s = document.createElement('span'); s.textContent = txt.charAt(i); s.style.animationDelay = (1.25 + i * 0.07) + 's'; nome.appendChild(s); }
+    $('#abCont').classList.remove('on');
+    $('#abFinal').classList.add('on');
+    abFlash();
   }
   var jaViu = false;
   try { jaViu = sessionStorage.getItem('gm-abertura') === '1'; } catch (e) {}
   if (reduzido || jaViu) { ab.style.display = 'none'; }
   else {
     document.body.style.overflow = 'hidden';
-    ab.addEventListener('click', function (ev) {
-      if (ev.target.closest('button')) return;
-      solta(ev.clientX, ev.clientY, 70); clearTimeout(abTimer); abTimer = setTimeout(fechaAbertura, 9000);
-    });
+    ABERTURA_FOTOS.forEach(function (s) { new Image().src = s; });
     $('#abEntrar').addEventListener('click', fechaAbertura);
     $('#abPular').addEventListener('click', fechaAbertura);
-    abTimer = setTimeout(fechaAbertura, 9000);
+    ab.addEventListener('click', function (e) { if (!e.target.closest('button')) abFlash(); });
+    var claq = $('#abClaq'), arm = $('#abArm');
+    abAgenda(function () { claq.classList.add('vis'); }, 300);
+    abAgenda(function () { arm.classList.add('abre'); }, 1000);
+    abAgenda(function () { arm.classList.remove('abre'); claq.classList.add('bate'); abFlash(); }, 1800);
+    abAgenda(function () { claq.classList.remove('vis'); $('#abCont').classList.add('on'); abNumero(3); }, 2400);
+    abAgenda(function () { abNumero(2); }, 3200);
+    abAgenda(function () { abNumero(1); }, 4000);
+    abAgenda(abMonta, 4800);
+    abAgenda(fechaAbertura, 4800 + 8500);
   }
 
   /* ---------- menu ---------- */

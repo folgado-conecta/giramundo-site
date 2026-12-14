@@ -30,18 +30,35 @@
 </head>
 <body>
 
-<!-- ABERTURA INTERATIVA -->
+<!-- ABERTURA: claquete, contagem sobre fotos e logo se montando -->
 <div id="abertura" aria-label="Abertura do site">
-  <div class="ab-blocos" aria-hidden="true">
-    <i class="bl b1"></i><i class="bl b2"></i><i class="bl b3"></i><i class="bl b4"></i><i class="bl b5"></i><i class="bl b6"></i>
+  <div class="ab-claq" id="abClaq" aria-hidden="true">
+    <div class="ab-arm" id="abArm"></div>
+    <div class="ab-corpo"><span class="ab-lista"></span>
+      <div><span>PRODUÇÃO</span><b>GIRAMUNDO</b></div>
+      <div><span>CENA</span><b>1</b></div>
+      <div><span>TOMADA</span><b>1</b></div>
+    </div>
   </div>
-  <div class="ab-centro">
-    <img class="ab-logo" src="img/logo/logo-gm.webp" width="180" height="180" alt="Logo da Giramundo Produções e Serviços">
-    <p class="ab-nome">Giramundo</p>
+  <div class="ab-cont" id="abCont" aria-hidden="true">
+    <img class="ab-foto" id="abFoto" alt="">
+    <div class="ab-anel"><i class="ab-varre" id="abVarre"></i></div>
+    <span class="ab-num" id="abNum"></span>
+  </div>
+  <div class="ab-final" id="abFinal">
+    <div class="ab-logo" role="img" aria-label="Logo da Giramundo Produções e Serviços">
+      <i class="lg-bg"></i>
+      <img class="lg-p lg-g" src="img/logo/logo-g.webp" width="546" height="546" alt="">
+      <img class="lg-p lg-m" src="img/logo/logo-m.webp" width="546" height="546" alt="">
+      <img class="lg-p lg-f" src="img/logo/logo-faixa.webp" width="546" height="546" alt="">
+    </div>
+    <p class="ab-nome" id="abNome" aria-label="Giramundo"></p>
     <p class="ab-sub">Onde a arte ganha movimento</p>
-    <p class="ab-dica">Toque na tela para soltar confete</p>
     <button class="ab-entrar" type="button" id="abEntrar">Entrar no site</button>
   </div>
+  <i class="ab-cinta ab-t"></i><i class="ab-cinta ab-b"></i>
+  <div class="ab-grao" aria-hidden="true"></div>
+  <div class="ab-flash" id="abFlash"></div>
   <button class="ab-pular" type="button" id="abPular">Pular</button>
 </div>
 <canvas id="confete" aria-hidden="true"></canvas>

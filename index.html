@@ -79,6 +79,15 @@
   <button class="burger" id="burger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
 </header>
 
+<nav class="linha" id="linha" aria-label="Cenas do site">
+  <a href="#quem" title="Cena 1, Quem somos" data-s="quem">1</a>
+  <a href="#fazemos" title="Cena 2, O que fazemos" data-s="fazemos">2</a>
+  <a href="#trabalhos" title="Cena 3, Trabalhos" data-s="trabalhos">3</a>
+  <a href="#agenda" title="Cena 4, Agenda" data-s="agenda">4</a>
+  <a href="#orcamento" title="Cena 5, Pedir orçamento" data-s="orcamento">5</a>
+</nav>
+<div class="progresso" id="progresso" aria-hidden="true"></div>
+
 <div class="menu" id="menu" aria-hidden="true">
   <i class="mf m1"></i><i class="mf m2"></i><i class="mf m3"></i>
   <nav aria-label="Menu do celular">
@@ -94,7 +103,7 @@
 
 <!-- INÍCIO -->
 <section class="hero" id="inicio">
-  <i class="forma f-c"></i><i class="forma f-t"></i><i class="forma f-q"></i>
+  <div class="luz" aria-hidden="true"></div>
   <div class="hero-txt">
     <p class="kicker">Giramundo Produções e Serviços</p>
     <h1>Onde a arte<br>ganha <em>movimento</em>.</h1>
@@ -116,7 +125,7 @@
 <section class="sec" id="quem">
   <div class="cx duas">
     <div class="rev">
-      <p class="kicker azul">Quem somos</p>
+      <p class="cena-tag"><b>Cena 1</b><span>Quem somos</span></p>
       <h2>Arte que sai do palco e <em>vai ao encontro</em> do público.</h2>
       <blockquote class="cit">
         <p>Ser artista de teatro é se entregar de corpo e alma. É viver muitas vidas, emprestar a própria voz a tantos personagens e, a cada espetáculo, criar um encontro único com o público.</p>
@@ -142,7 +151,7 @@
 <!-- O QUE FAZEMOS -->
 <section class="sec sec-escura" id="fazemos">
   <div class="cx">
-    <p class="kicker">O que fazemos</p>
+    <p class="cena-tag"><b>Cena 2</b><span>O que fazemos</span></p>
     <h2>Formação, produção e serviço.</h2>
     <div class="eixos">
       <article class="eixo rev" data-filtro="aulas">
@@ -181,7 +190,7 @@
 <!-- TRABALHOS -->
 <section class="sec" id="trabalhos">
   <div class="cx">
-    <p class="kicker azul">Trabalhos</p>
+    <p class="cena-tag"><b>Cena 3</b><span>Trabalhos</span></p>
     <h2>O que já foi ao ar, ao palco e à praça.</h2>
 
     <article class="destaque rev" id="destaque">
@@ -208,7 +217,10 @@
     </article>
 
     <div class="filtros" id="filtros" role="group" aria-label="Filtrar trabalhos"></div>
-    <div class="galeria" id="galeria" aria-live="polite"></div>
+    <div class="tira">
+      <div class="tira-bar"><button type="button" id="tiraE" aria-label="Fotos anteriores">&#8249;</button><span class="tira-dica" id="tiraDica">Arraste a tira para o lado</span><button type="button" id="tiraD" aria-label="Próximas fotos">&#8250;</button></div>
+      <div class="galeria" id="galeria" aria-live="polite"></div>
+    </div>
 
     <h3 class="sub">Vídeos</h3>
     <div class="videos" id="videos"></div>
@@ -218,7 +230,7 @@
 <!-- AGENDA -->
 <section class="sec sec-clara" id="agenda">
   <div class="cx">
-    <p class="kicker azul">Agenda</p>
+    <p class="cena-tag"><b>Cena 4</b><span>Agenda</span></p>
     <h2>Próximas datas.</h2>
     <div class="agenda" id="agendaCx"></div>
   </div>
@@ -226,10 +238,9 @@
 
 <!-- ORÇAMENTO -->
 <section class="sec sec-azul" id="orcamento">
-  <i class="forma f-c2"></i><i class="forma f-q2"></i>
   <div class="cx duas">
     <div class="rev">
-      <p class="kicker">Pedir orçamento</p>
+      <p class="cena-tag"><b>Cena 5</b><span>Pedir orçamento</span></p>
       <h2>Conte o que você precisa. A gente conversa.</h2>
       <p class="lead">Escolha o que procura, preencha o que quiser e a mensagem já sai pronta para o WhatsApp.</p>
       <div class="redes">

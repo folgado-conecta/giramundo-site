@@ -258,3 +258,71 @@ em{font-style:normal;color:var(--am)}
   #abertura,#confete{display:none!important}
   .rev{opacity:1;transform:none}
 }
+
+/* ===== TEMA CINEMA: fundos escuros, cenas numeradas e tira de filme ===== */
+:root{--furo:#d3dde5}
+body{background:#0b1620;color:#e8f1f8}
+.sec{background:#0b1620;color:#e8f1f8}
+.sec-clara{background:#0e1c2a}
+.sec-escura{background:#101f2e}
+.sec:not(.sec-escura):not(.sec-azul) em,em{color:var(--am)}
+.kicker{color:var(--am)}
+.nota,.ab,.aberto,.de,.cit cite,.ag-info,.nota-w{color:#9db4c6}
+.sec::before{content:"";position:absolute;top:0;left:0;right:0;height:14px;background:linear-gradient(90deg,var(--furo) 12px,transparent 12px) 0 3px/28px 8px repeat-x,#000}
+.cena-tag{display:inline-flex;align-items:stretch;margin-bottom:16px;border:2px solid #fff;border-radius:4px;overflow:hidden;font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:.78rem}
+.cena-tag b{background:#fff;color:#0b1620;padding:6px 12px}
+.cena-tag span{padding:6px 14px;color:#fff;background:repeating-linear-gradient(115deg,#0b1620 0 14px,#16293b 14px 28px)}
+.hero{background:linear-gradient(160deg,#2a8fd6 0%,#17589a 38%,#0b1620 100%)}
+.luz{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 78% 22%,#ffffff33,transparent 48%),radial-gradient(ellipse at 50% 120%,#000a,transparent 60%)}
+.hero::after{content:"";position:absolute;inset:-50%;pointer-events:none;opacity:.1;mix-blend-mode:screen;animation:grao .6s steps(6) infinite;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+.cit{border-left-color:var(--am)}
+.aberto{background:#122535;border-color:#35526b}
+.aberto b{color:var(--ci)}
+.chips-proj a{background:#122535;border:1px solid #35526b;color:#fff}
+.chips-proj a:hover{background:var(--az)}
+.eixo{background:#0b1620;border-color:#2a4358}
+.destaque{background:#122535}
+.fatos b{color:var(--ci)}
+.filtros button{border-color:var(--ci);color:var(--ci)}
+.filtros button[aria-pressed=true]{background:var(--ci);color:#0b1620}
+.btn-borda-az{border-color:var(--ci);color:var(--ci)}
+.btn-azul{background:var(--ci);color:#0b1620}
+.agenda{background:#122535;box-shadow:none;border:1px solid #2a4358}
+.ag-tit{color:#fff}
+.ag-estado{background:#1d3a52;color:var(--ci)}
+.ag-estado.depois{background:#1d2a36;color:#9db4c6}
+.ag-vazio{border-color:#35526b;color:#9db4c6}
+.sec-azul{background:linear-gradient(150deg,#17589a,#0f3a63 55%,#0b1620)}
+.sec-azul .lead{color:#dcebf7}
+.form{background:#fff;color:var(--tx)}
+.sub{color:#fff}
+/* tira de filme */
+.tira{position:relative;background:#000;border-radius:10px;padding:34px 0 40px;margin-bottom:10px}
+.tira::before,.tira::after{content:"";position:absolute;left:0;right:0;height:12px;background:linear-gradient(90deg,var(--furo) 12px,transparent 12px) 0 0/26px 12px repeat-x;opacity:.9}
+.tira::before{top:11px}.tira::after{bottom:11px}
+.tira-bar{display:flex;align-items:center;justify-content:space-between;padding:0 14px 10px;color:#9db4c6;font-size:.82rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.tira-bar button{width:42px;height:42px;border-radius:50%;border:2px solid #fff;color:#fff;font-size:1.6rem;line-height:1}
+.tira-bar button:hover{background:var(--am);border-color:var(--am);color:#0b1620}
+.tira-dica{transition:opacity .4s}
+.tira-dica.some{opacity:0}
+.galeria{--fh:clamp(250px,62vw,340px);columns:auto;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 16px 12px;scrollbar-width:thin;scrollbar-color:#35526b #000;cursor:grab}
+.galeria.arrasta{cursor:grabbing;scroll-snap-type:none}
+.gi{flex:0 0 auto;width:auto;height:var(--fh);margin:0;border-radius:4px;border:3px solid #000;outline:1px solid #ffffff55;scroll-snap-align:center;background:#122535}
+.gi img{height:100%;width:auto;max-width:none;pointer-events:none;user-select:none}
+.gi .leg{padding-top:34px}
+.gi .qn{position:absolute;left:8px;top:8px;font:700 .72rem/1 ui-monospace,monospace;color:var(--am);background:#000a;padding:4px 7px;border-radius:3px;letter-spacing:.06em}
+.gi.vazio{aspect-ratio:auto;width:calc(var(--fh)*.8);height:var(--fh)}
+.gi:hover img{transform:none}
+/* linha do tempo das cenas */
+.linha{position:fixed;right:14px;top:50%;translate:0 -50%;z-index:80;display:none;flex-direction:column;gap:12px}
+.linha a{width:36px;height:36px;border-radius:50%;border:2px solid #ffffff88;background:#0b1620cc;color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center;transition:background .2s,color .2s,transform .2s}
+.linha a:hover{transform:scale(1.15)}
+.linha a.on{background:var(--am);border-color:var(--am);color:#0b1620}
+.progresso{position:fixed;left:0;top:var(--h);height:3px;width:0;background:var(--am);z-index:99}
+@media(min-width:760px){.linha{display:flex}.galeria{--fh:clamp(280px,32vw,380px)}.tira-bar{padding:0 20px 12px}.galeria{padding-left:20px;padding-right:20px}}
+@media(prefers-reduced-motion:reduce){.hero::after,.tira-dica{animation:none!important}}
+.topo{background:#07101a;color:#fff;box-shadow:0 2px 14px #0008}
+.marca{color:#fff}
+.nav-desk a:hover{color:var(--am)}
+.btn-mini{background:var(--ci);color:#07101a!important}
+.burger span{background:#fff}

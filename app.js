@@ -216,7 +216,7 @@
   }
   function visiveis() { return FOTOS.filter(function (f) { return filtroAtual === 'todos' || f.c === filtroAtual; }); }
   function montaGaleria() {
-    gal.innerHTML = '';
+    gal.innerHTML = ''; gal.scrollLeft = 0;
     var vis = visiveis(), comArq = vis.filter(function (f) { return f.src; });
     vis.forEach(function (f, n) {
       if (!f.src) {
@@ -224,9 +224,10 @@
         gal.appendChild(v); return;
       }
       var b = el('button', 'gi'); b.type = 'button'; b.setAttribute('aria-label', 'Ampliar: ' + f.t);
+      b.appendChild(el('span', 'qn', 'QUADRO ' + (n + 1 < 10 ? '0' : '') + (n + 1)));
       var im = new Image(); im.src = f.mini || f.src; im.alt = f.alt || f.t; im.loading = 'lazy'; im.decoding = 'async';
       if (f.w) { im.width = f.w; im.height = f.h; }
-      b.appendChild(im); if (f.leg) b.appendChild(el('span', 'leg', f.leg));
+      b.insertBefore(im, b.firstChild); if (f.leg) b.appendChild(el('span', 'leg', f.leg));
       b.addEventListener('click', function () { abreLista(comArq, comArq.indexOf(f)); });
       gal.appendChild(b);
     });
@@ -286,6 +287,36 @@
       m.addEventListener('pointercancel', solta);
       m.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abreFoto(m); } });
     });
+  })();
+
+  /* ---------- tira de filme: arrastar com o mouse e setas ---------- */
+  (function () {
+    var tira = $('#galeria'), dica = $('#tiraDica'), ini = null, ox = 0, moveu = false;
+    function some() { dica.classList.add('some'); }
+    tira.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') return; ini = e.clientX; ox = tira.scrollLeft; moveu = false; });
+    addEventListener('pointermove', function (e) {
+      if (ini === null) return; var dx = e.clientX - ini;
+      if (Math.abs(dx) > 5) { moveu = true; tira.classList.add('arrasta'); some(); }
+      if (moveu) tira.scrollLeft = ox - dx;
+    });
+    addEventListener('pointerup', function () { ini = null; setTimeout(function () { tira.classList.remove('arrasta'); }, 0); });
+    tira.addEventListener('click', function (e) { if (moveu) { e.stopPropagation(); e.preventDefault(); moveu = false; } }, true);
+    tira.addEventListener('scroll', some, { passive: true });
+    function anda(d) { tira.scrollBy({ left: d * tira.clientWidth * 0.8, behavior: reduzido ? 'auto' : 'smooth' }); some(); }
+    $('#tiraE').addEventListener('click', function () { anda(-1); });
+    $('#tiraD').addEventListener('click', function () { anda(1); });
+  })();
+
+  /* ---------- linha do tempo das cenas e barra de progresso ---------- */
+  (function () {
+    var barra = $('#progresso'), links = $$('#linha a');
+    function prog() { var h = document.documentElement.scrollHeight - innerHeight; barra.style.width = (h > 0 ? scrollY / h * 100 : 0) + '%'; }
+    addEventListener('scroll', prog, { passive: true }); prog();
+    if (!('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (x) { if (x.isIntersecting) links.forEach(function (a) { a.classList.toggle('on', a.dataset.s === x.target.id); }); });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    links.forEach(function (a) { var s = document.getElementById(a.dataset.s); if (s) io.observe(s); });
   })();
 
   /* ---------- vídeos ---------- */

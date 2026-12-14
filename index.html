@@ -73,7 +73,7 @@
     <a href="#quem">Quem somos</a>
     <a href="#fazemos">O que fazemos</a>
     <a href="#trabalhos">Trabalhos</a>
-    <a href="#agenda">Agenda</a>
+    <a href="#agenda">Eventos</a>
     <a class="btn-mini" href="#orcamento">Pedir orçamento</a>
   </nav>
   <button class="burger" id="burger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
@@ -83,7 +83,7 @@
   <a href="#quem" title="Cena 1, Quem somos" data-s="quem">1</a>
   <a href="#fazemos" title="Cena 2, O que fazemos" data-s="fazemos">2</a>
   <a href="#trabalhos" title="Cena 3, Trabalhos" data-s="trabalhos">3</a>
-  <a href="#agenda" title="Cena 4, Agenda" data-s="agenda">4</a>
+  <a href="#agenda" title="Cena 4, Eventos" data-s="agenda">4</a>
   <a href="#orcamento" title="Cena 5, Pedir orçamento" data-s="orcamento">5</a>
 </nav>
 <div class="progresso" id="progresso" aria-hidden="true"></div>
@@ -94,7 +94,7 @@
     <a href="#quem">Quem somos</a>
     <a href="#fazemos">O que fazemos</a>
     <a href="#trabalhos">Trabalhos</a>
-    <a href="#agenda">Agenda</a>
+    <a href="#agenda">Eventos</a>
     <a href="#orcamento">Pedir orçamento</a>
   </nav>
 </div>
@@ -216,7 +216,12 @@
     </article>
 
     <div class="filtros" id="filtros" role="group" aria-label="Filtrar trabalhos"></div>
-    <div class="tira">
+    <div class="vitrine" id="vitrine" aria-live="polite"></div>
+    <div class="proj-topo" id="projTopo" hidden>
+      <button type="button" class="voltar" id="projVoltar"><span aria-hidden="true">&#8592;</span> Voltar aos trabalhos</button>
+      <div class="proj-nome"><b id="projNome"></b><span id="projSub"></span></div>
+    </div>
+    <div class="tira" id="tira" hidden>
       <div class="tira-bar"><button type="button" id="tiraE" aria-label="Fotos anteriores">&#8249;</button><span class="tira-dica" id="tiraDica">Arraste a tira para o lado</span><button type="button" id="tiraD" aria-label="Próximas fotos">&#8250;</button></div>
       <div class="galeria" id="galeria" aria-live="polite"></div>
     </div>
@@ -226,12 +231,13 @@
   </div>
 </section>
 
-<!-- AGENDA -->
+<!-- EVENTOS -->
 <section class="sec sec-clara" id="agenda">
   <div class="cx">
-    <p class="cena-tag"><b>Cena 4</b><span>Agenda</span></p>
-    <h2>Próximas datas.</h2>
-    <div class="agenda" id="agendaCx"></div>
+    <p class="cena-tag"><b>Cena 4</b><span>Eventos</span></p>
+    <h2>Eventos que vêm aí e os que já foram.</h2>
+    <div class="abas-ev" id="abasEv" role="group" aria-label="Tipo de evento"></div>
+    <div class="ev-lista" id="agendaCx" aria-live="polite"></div>
   </div>
 </section>
 

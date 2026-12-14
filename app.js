@@ -13,26 +13,39 @@
 
   // Fotos e artes da galeria. c = categoria: teatro, danca, cinema, eventos, infantil, aulas
   var FOTOS = [
-    { t: 'Doroteia', c: 'teatro', src: 'img/teatro/doroteia-cena-1.webp', mini: 'img/teatro/doroteia-cena-1-mini.webp', w: 420, h: 470, alt: 'Três atrizes em cena de Doroteia', leg: 'Doroteia, de Nelson Rodrigues' },
-    { t: 'Palhaço Jejê', c: 'infantil', src: 'img/aulas/palhaco-jeje.webp', mini: 'img/aulas/palhaco-jeje-mini.webp', w: 420, h: 557, alt: 'Palhaço Jejê com figurino colorido', leg: 'Palhaço Jejê, no Mês das Crianças' },
-    { t: 'Dia do Nordestino', c: 'eventos', src: 'img/eventos/dia-nordestino.webp', mini: 'img/eventos/dia-nordestino-mini.webp', w: 420, h: 523, alt: 'Dançarina de saia rodada em arte do Dia do Nordestino', leg: 'Dia do Nordestino, 8 de outubro' },
-    { t: 'Doroteia, em cena', c: 'teatro', src: 'img/teatro/doroteia-cena-2.webp', mini: 'img/teatro/doroteia-cena-2-mini.webp', w: 420, h: 472, alt: 'Cena de Doroteia no palco', leg: 'Doroteia, Espaço Cultural Maria Bonita' },
-    { t: 'Pagode na Praça', c: 'eventos', src: 'img/eventos/pagode-na-praca.webp', mini: 'img/eventos/pagode-na-praca-mini.webp', w: 420, h: 427, alt: 'Cartaz do Pagode na Praça, 2ª edição', leg: 'Pagode na Praça, 2ª edição. Apoio de produção: GM Produções e Serviços. Realização: LIESF.' },
-    { t: 'Doroteia, no palco', c: 'teatro', src: 'img/teatro/doroteia-equipe.webp', mini: 'img/teatro/doroteia-equipe-mini.webp', w: 420, h: 316, alt: 'Grupo reunido no palco após Doroteia', leg: 'Doroteia, no palco' },
-    { t: 'Dia do Artista de Teatro', c: 'eventos', src: 'img/eventos/dia-artista-teatro.webp', mini: 'img/eventos/dia-artista-teatro-mini.webp', w: 420, h: 513, alt: 'Arte do Dia do Artista de Teatro, com dois atores de chapéu de couro', leg: 'Dia do Artista de Teatro, 19 de agosto. A cortina se abre, e a vida vira arte.' },
-    { t: 'Doroteia, cena escura', c: 'teatro', src: 'img/teatro/doroteia-cena-3.webp', mini: 'img/teatro/doroteia-cena-3-mini.webp', w: 420, h: 472, alt: 'Cena de Doroteia com luz baixa no palco', leg: 'Doroteia, Espaço Cultural Maria Bonita' },
-    { t: 'Doroteia, elenco', c: 'teatro', src: 'img/teatro/doroteia-elenco.webp', mini: 'img/teatro/doroteia-elenco-mini.webp', w: 420, h: 469, alt: 'Elenco de Doroteia lado a lado no palco', leg: 'Doroteia, elenco no palco' },
-    { t: 'Flor do Mandacaru', c: 'cinema', src: 'img/cinema/flor-do-mandacaru.webp', mini: 'img/cinema/flor-do-mandacaru-mini.webp', w: 275, h: 363, alt: 'Cartaz do filme Flor do Mandacaru', leg: 'Flor do Mandacaru, um filme nordestino' },
-    { t: 'Doroteia, a noiva', c: 'teatro', src: 'img/teatro/doroteia-noiva.webp', mini: 'img/teatro/doroteia-noiva-mini.webp', w: 420, h: 558, alt: 'Atriz de véu e vestido branco sentada de costas em um banco, sob um foco de luz', leg: 'Doroteia, Espaço Cultural Maria Bonita' },
-    { t: 'Dança das lavadeiras', c: 'danca', src: 'img/danca/danca-lavadeiras-palco.webp', mini: 'img/danca/danca-lavadeiras-palco-mini.webp', w: 420, h: 279, alt: 'Grupo de dançarinas com bacias na mão em palco aberto, à noite', leg: 'Dança das lavadeiras' },
-    { t: 'Dança das lavadeiras, de perto', c: 'danca', src: 'img/danca/danca-bacias-perto.webp', mini: 'img/danca/danca-bacias-perto-mini.webp', w: 420, h: 279, alt: 'Dançarinas carregando bacias de alumínio sobre a cabeça', leg: 'Dança das lavadeiras' },
-    { t: 'Dança, saia rodada', c: 'danca', src: 'img/danca/danca-saia-branca.webp', mini: 'img/danca/danca-saia-branca-mini.webp', w: 420, h: 279, alt: 'Dançarina de saia branca rodada no palco', leg: 'Dança das lavadeiras' },
-    { t: 'Dança, renda amarela', c: 'danca', src: 'img/danca/danca-renda-amarela.webp', mini: 'img/danca/danca-renda-amarela-mini.webp', w: 420, h: 279, alt: 'Dançarina sentada com uma renda amarela sobre uma bacia', leg: 'Dança das lavadeiras' },
-    { t: 'Dança, retrato', c: 'danca', src: 'img/danca/danca-retrato.webp', mini: 'img/danca/danca-retrato-mini.webp', w: 420, h: 279, alt: 'Dançarina de lenço florido com renda amarela ao fundo', leg: 'Dança das lavadeiras' },
-    { t: 'Dança, bacias no alto', c: 'danca', src: 'img/danca/danca-bacias-alto.webp', mini: 'img/danca/danca-bacias-alto-mini.webp', w: 420, h: 279, alt: 'Dançarinas enfileiradas com bacias erguidas no palco', leg: 'Dança das lavadeiras' },
+    { t: 'Doroteia', p: 'doroteia', c: 'teatro', src: 'img/teatro/doroteia-cena-1.webp', mini: 'img/teatro/doroteia-cena-1-mini.webp', w: 420, h: 470, alt: 'Três atrizes em cena de Doroteia', leg: 'Doroteia, de Nelson Rodrigues' },
+    { t: 'Palhaço Jejê', p: 'jeje', c: 'infantil', src: 'img/aulas/palhaco-jeje.webp', mini: 'img/aulas/palhaco-jeje-mini.webp', w: 420, h: 557, alt: 'Palhaço Jejê com figurino colorido', leg: 'Palhaço Jejê, no Mês das Crianças' },
+    { t: 'Dia do Nordestino', p: 'nordestino', c: 'eventos', src: 'img/eventos/dia-nordestino.webp', mini: 'img/eventos/dia-nordestino-mini.webp', w: 420, h: 523, alt: 'Dançarina de saia rodada em arte do Dia do Nordestino', leg: 'Dia do Nordestino, 8 de outubro' },
+    { t: 'Doroteia, em cena', p: 'doroteia', c: 'teatro', src: 'img/teatro/doroteia-cena-2.webp', mini: 'img/teatro/doroteia-cena-2-mini.webp', w: 420, h: 472, alt: 'Cena de Doroteia no palco', leg: 'Doroteia, Espaço Cultural Maria Bonita' },
+    { t: 'Pagode na Praça', p: 'pagode', c: 'eventos', src: 'img/eventos/pagode-na-praca.webp', mini: 'img/eventos/pagode-na-praca-mini.webp', w: 420, h: 427, alt: 'Cartaz do Pagode na Praça, 2ª edição', leg: 'Pagode na Praça, 2ª edição. Apoio de produção: GM Produções e Serviços. Realização: LIESF.' },
+    { t: 'Doroteia, no palco', p: 'doroteia', c: 'teatro', src: 'img/teatro/doroteia-equipe.webp', mini: 'img/teatro/doroteia-equipe-mini.webp', w: 420, h: 316, alt: 'Grupo reunido no palco após Doroteia', leg: 'Doroteia, no palco' },
+    { t: 'Dia do Artista de Teatro', p: 'artista-teatro', c: 'eventos', src: 'img/eventos/dia-artista-teatro.webp', mini: 'img/eventos/dia-artista-teatro-mini.webp', w: 420, h: 513, alt: 'Arte do Dia do Artista de Teatro, com dois atores de chapéu de couro', leg: 'Dia do Artista de Teatro, 19 de agosto. A cortina se abre, e a vida vira arte.' },
+    { t: 'Doroteia, cena escura', p: 'doroteia', c: 'teatro', src: 'img/teatro/doroteia-cena-3.webp', mini: 'img/teatro/doroteia-cena-3-mini.webp', w: 420, h: 472, alt: 'Cena de Doroteia com luz baixa no palco', leg: 'Doroteia, Espaço Cultural Maria Bonita' },
+    { t: 'Doroteia, elenco', p: 'doroteia', c: 'teatro', src: 'img/teatro/doroteia-elenco.webp', mini: 'img/teatro/doroteia-elenco-mini.webp', w: 420, h: 469, alt: 'Elenco de Doroteia lado a lado no palco', leg: 'Doroteia, elenco no palco' },
+    { t: 'Flor do Mandacaru', p: 'flor', c: 'cinema', src: 'img/cinema/flor-do-mandacaru.webp', mini: 'img/cinema/flor-do-mandacaru-mini.webp', w: 275, h: 363, alt: 'Cartaz do filme Flor do Mandacaru', leg: 'Flor do Mandacaru, um filme nordestino' },
+    { t: 'Doroteia, a noiva', p: 'doroteia', c: 'teatro', src: 'img/teatro/doroteia-noiva.webp', mini: 'img/teatro/doroteia-noiva-mini.webp', w: 420, h: 558, alt: 'Atriz de véu e vestido branco sentada de costas em um banco, sob um foco de luz', leg: 'Doroteia, Espaço Cultural Maria Bonita' },
+    { t: 'Dança das lavadeiras', p: 'lavadeiras', c: 'danca', src: 'img/danca/danca-lavadeiras-palco.webp', mini: 'img/danca/danca-lavadeiras-palco-mini.webp', w: 420, h: 279, alt: 'Grupo de dançarinas com bacias na mão em palco aberto, à noite', leg: 'Dança das lavadeiras' },
+    { t: 'Dança das lavadeiras, de perto', p: 'lavadeiras', c: 'danca', src: 'img/danca/danca-bacias-perto.webp', mini: 'img/danca/danca-bacias-perto-mini.webp', w: 420, h: 279, alt: 'Dançarinas carregando bacias de alumínio sobre a cabeça', leg: 'Dança das lavadeiras' },
+    { t: 'Dança, saia rodada', p: 'lavadeiras', c: 'danca', src: 'img/danca/danca-saia-branca.webp', mini: 'img/danca/danca-saia-branca-mini.webp', w: 420, h: 279, alt: 'Dançarina de saia branca rodada no palco', leg: 'Dança das lavadeiras' },
+    { t: 'Dança, renda amarela', p: 'lavadeiras', c: 'danca', src: 'img/danca/danca-renda-amarela.webp', mini: 'img/danca/danca-renda-amarela-mini.webp', w: 420, h: 279, alt: 'Dançarina sentada com uma renda amarela sobre uma bacia', leg: 'Dança das lavadeiras' },
+    { t: 'Dança, retrato', p: 'lavadeiras', c: 'danca', src: 'img/danca/danca-retrato.webp', mini: 'img/danca/danca-retrato-mini.webp', w: 420, h: 279, alt: 'Dançarina de lenço florido com renda amarela ao fundo', leg: 'Dança das lavadeiras' },
+    { t: 'Dança, bacias no alto', p: 'lavadeiras', c: 'danca', src: 'img/danca/danca-bacias-alto.webp', mini: 'img/danca/danca-bacias-alto-mini.webp', w: 420, h: 279, alt: 'Dançarinas enfileiradas com bacias erguidas no palco', leg: 'Dança das lavadeiras' },
     // Espaços abertos (sem arquivo ainda):
-    { t: 'Aulas de teatro', c: 'aulas', src: '' },
-    { t: 'Cinema: cenas e bastidores', c: 'cinema', src: '' }
+    { t: 'Aulas de teatro', p: 'aulas', c: 'aulas', src: '' }
+  ];
+
+  // Trabalhos (cartões da vitrine). id liga com o campo p das fotos.
+  // Espetáculo ou evento novo: acrescentar uma linha aqui e dar p: 'id' às fotos dele.
+  // capa: opcional (senão usa a primeira foto). Trabalho com 1 foto abre direto a foto.
+  var PROJETOS = [
+    { id: 'doroteia', t: 'Doroteia', c: 'teatro', sub: 'Espetáculo de teatro, de Nelson Rodrigues', capa: 'img/teatro/doroteia-noiva-mini.webp' },
+    { id: 'lavadeiras', t: 'Dança das lavadeiras', c: 'danca', sub: 'Dança', capa: 'img/danca/danca-lavadeiras-palco-mini.webp' },
+    { id: 'jeje', t: 'Palhaço Jejê', c: 'infantil', sub: 'Recreação infantil' },
+    { id: 'nordestino', t: 'Dia do Nordestino', c: 'eventos', sub: 'Arte de 8 de outubro' },
+    { id: 'artista-teatro', t: 'Dia do Artista de Teatro', c: 'eventos', sub: 'Arte de 19 de agosto' },
+    { id: 'pagode', t: 'Pagode na Praça', c: 'eventos', sub: 'Apoio de produção, 2ª edição' },
+    { id: 'flor', t: 'Flor do Mandacaru', c: 'cinema', sub: 'Um filme nordestino' },
+    { id: 'aulas', t: 'Aulas de teatro', c: 'aulas', sub: 'Formação' }
   ];
 
   // Programas e cartazes (abrem no visualizador)
@@ -51,13 +64,12 @@
   // Parceiros e apoio (só entra o que a cliente autorizar). Vazio = nada aparece.
   var APOIO = [];
 
-  // Agenda. data no formato AAAA-MM-DD, hora HH:MM (horário de Brasília).
+  // Eventos. data no formato AAAA-MM-DD, hora HH:MM (horário de Brasília).
+  // p: id do trabalho com as fotos do evento (botão "Veja como foi"). Sem p = "fotos em breve".
+  // Evento futuro mostra o cronômetro sozinho. Depois da data, vai para "Já aconteceram".
   var EVENTOS = [
-    { t: 'Pagode na Praça, 2ª edição', info: 'Praça José Negreiros (Praça do Catumbi), Floriano. Apoio de produção: GM Produções e Serviços. Realização: LIESF.', data: '2026-12-13', hora: '16:00' }
+    { t: 'Pagode na Praça, 2ª edição', info: 'Praça José Negreiros (Praça do Catumbi), Floriano. Apoio de produção: GM Produções e Serviços. Realização: LIESF.', data: '2026-12-13', hora: '16:00', p: 'pagode' }
   ];
-
-  // Fotos que passam durante a contagem 3, 2, 1 da abertura (3 imagens verticais, em alta qualidade)
-  var ABERTURA_FOTOS = ['img/abertura/ab-1.webp', 'img/abertura/ab-2.webp', 'img/abertura/ab-3.webp'];
 
   // Opções do pedido de orçamento
   var SERVICOS = ['Espetáculo de teatro', 'Aulas de teatro', 'Recreação infantil', 'Produção de evento', 'Cinema e vídeo', 'Outro assunto'];
@@ -196,11 +208,13 @@
     if (Math.abs(dx) > 50) lbVai(dx < 0 ? 1 : -1); tx = null;
   });
 
-  /* ---------- galeria e filtros ---------- */
-  var filtroAtual = 'todos', gal = $('#galeria'), fil = $('#filtros');
+  /* ---------- trabalhos: categoria > cartões por trabalho > tira de filme ---------- */
+  var filtroAtual = 'todos', projAtual = null, gal = $('#galeria'), fil = $('#filtros'), vit = $('#vitrine'), tiraEl = $('#tira'), topo = $('#projTopo');
+  function fotosDe(id) { return FOTOS.filter(function (f) { return f.p === id && f.src; }); }
+  function projDe(id) { return PROJETOS.filter(function (p) { return p.id === id; })[0]; }
   function montaFiltros() {
     var cats = ['todos'];
-    FOTOS.forEach(function (f) { if (cats.indexOf(f.c) < 0) cats.push(f.c); });
+    PROJETOS.forEach(function (p) { if (cats.indexOf(p.c) < 0) cats.push(p.c); });
     fil.innerHTML = '';
     cats.forEach(function (c) {
       var b = el('button', '', c === 'todos' ? 'Todos' : CAT_NOME[c] || c);
@@ -210,35 +224,56 @@
     });
   }
   function setFiltro(c) {
-    filtroAtual = c;
+    filtroAtual = c; projAtual = null;
     $$('button', fil).forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.c === c); });
-    montaGaleria();
+    mostra();
   }
-  function visiveis() { return FOTOS.filter(function (f) { return filtroAtual === 'todos' || f.c === filtroAtual; }); }
-  function montaGaleria() {
-    gal.innerHTML = ''; gal.scrollLeft = 0;
-    var vis = visiveis(), comArq = vis.filter(function (f) { return f.src; });
-    vis.forEach(function (f, n) {
-      if (!f.src) {
-        var v = el('div', 'gi vazio'); v.appendChild(el('i')); v.appendChild(el('span', '', f.t)); v.appendChild(el('span', 'em', 'em breve'));
-        gal.appendChild(v); return;
-      }
+  function mostra() {
+    var naTira = !!projAtual;
+    vit.hidden = naTira; topo.hidden = !naTira; tiraEl.hidden = !naTira;
+    if (naTira) montaTira(projAtual); else montaVitrine();
+  }
+  function montaVitrine() {
+    vit.innerHTML = '';
+    PROJETOS.filter(function (p) { return filtroAtual === 'todos' || p.c === filtroAtual; }).forEach(function (p) {
+      var fotos = fotosDe(p.id), b = el('button', 'cartao' + (fotos.length ? '' : ' breve')); b.type = 'button';
+      var capa = p.capa || (fotos[0] && (fotos[0].mini || fotos[0].src));
+      if (capa) { var im = new Image(); im.src = capa; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; b.appendChild(im); } else b.appendChild(el('i', 'ic'));
+      b.appendChild(el('span', 'tag', CAT_NOME[p.c] || p.c));
+      var rod = el('span', 'cart-txt'); rod.appendChild(el('b', '', p.t)); rod.appendChild(el('small', '', p.sub || ''));
+      rod.appendChild(el('em', '', fotos.length ? (fotos.length === 1 ? '1 foto' : fotos.length + ' fotos') : 'em breve'));
+      b.appendChild(rod);
+      b.setAttribute('aria-label', p.t + (fotos.length ? ', ' + fotos.length + (fotos.length === 1 ? ' foto' : ' fotos') : ', em breve'));
+      b.addEventListener('click', function () {
+        if (!fotos.length) return;
+        if (fotos.length === 1) { abreLista(fotos, 0); return; }
+        projAtual = p.id; mostra(); fil.scrollIntoView({ behavior: reduzido ? 'auto' : 'smooth', block: 'start' });
+      });
+      vit.appendChild(b);
+    });
+  }
+  function montaTira(id) {
+    var p = projDe(id), fotos = fotosDe(id);
+    $('#projNome').textContent = p.t; $('#projSub').textContent = (p.sub || '') + ' · ' + fotos.length + ' fotos';
+    gal.innerHTML = ''; gal.scrollLeft = 0; $('#tiraDica').classList.remove('some');
+    fotos.forEach(function (f, n) {
       var b = el('button', 'gi'); b.type = 'button'; b.setAttribute('aria-label', 'Ampliar: ' + f.t);
       b.appendChild(el('span', 'qn', 'QUADRO ' + (n + 1 < 10 ? '0' : '') + (n + 1)));
       var im = new Image(); im.src = f.mini || f.src; im.alt = f.alt || f.t; im.loading = 'lazy'; im.decoding = 'async';
       if (f.w) { im.width = f.w; im.height = f.h; }
       b.insertBefore(im, b.firstChild); if (f.leg) b.appendChild(el('span', 'leg', f.leg));
-      b.addEventListener('click', function () { abreLista(comArq, comArq.indexOf(f)); });
+      b.addEventListener('click', function () { abreLista(fotos, n); });
       gal.appendChild(b);
     });
   }
-  montaFiltros(); montaGaleria();
+  $('#projVoltar').addEventListener('click', function () { projAtual = null; mostra(); fil.scrollIntoView({ behavior: reduzido ? 'auto' : 'smooth', block: 'start' }); });
+  montaFiltros(); mostra();
   $$('[data-filtro].ver').forEach(function (b) {
     b.addEventListener('click', function () { setFiltro(b.dataset.filtro); $('#filtros').scrollIntoView({ behavior: reduzido ? 'auto' : 'smooth', block: 'center' }); });
   });
 
   // destaque (Doroteia)
-  function doroteiaFotos() { return FOTOS.filter(function (f) { return f.c === 'teatro' && f.src; }); }
+  function doroteiaFotos() { return fotosDe('doroteia'); }
   $('#btnDestFotos').addEventListener('click', function () { abreLista(doroteiaFotos(), 0); });
   $('#btnDestDocs').addEventListener('click', function () { abreLista(DOCS, 0); });
   $('[data-abre=destaque]').addEventListener('click', function () { var l = doroteiaFotos(); abreLista(l, 1 < l.length ? 1 : 0); });
@@ -295,49 +330,82 @@
     vbox.appendChild(a);
   });
 
-  /* ---------- agenda e contagem regressiva (horário de Brasília, UTC-3) ---------- */
-  var agCx = $('#agendaCx'), agTimer;
-  function brasiliaAgora() { return new Date(Date.now() - 3 * 3600 * 1000); }
-  function eventoMs(e) { var d = e.data.split('-'), h = (e.hora || '00:00').split(':'); return Date.UTC(+d[0], +d[1] - 1, +d[2], +h[0] + 3, +h[1]); }
-  function dataExtenso(e) {
-    var d = e.data.split('-'), m = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
-    return +d[2] + ' de ' + m[+d[1] - 1] + ' de ' + d[0] + (e.hora ? ', às ' + e.hora.replace(':00', 'h').replace(':', 'h') : '');
-  }
-  function estado(e) {
-    var hojeStr = brasiliaAgora().toISOString().slice(0, 10), t = eventoMs(e);
-    if (Date.now() < t) return e.data === hojeStr ? 'hoje' : 'antes';
-    return e.data === hojeStr ? 'hoje' : 'depois';
-  }
+  /* ---------- eventos: próximos (com cronômetro) e já aconteceram (veja como foi) ---------- */
+  var agCx = $('#agendaCx'), abasEv = $('#abasEv'), agTimer, abaEv = null;
+  var MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
   function pad(n) { return n < 10 ? '0' + n : '' + n; }
-  function montaAgenda() {
-    clearInterval(agTimer); agCx.innerHTML = '';
-    var lista = EVENTOS.slice().sort(function (a, b) { return eventoMs(a) - eventoMs(b); });
-    var prox = lista.filter(function (e) { return estado(e) !== 'depois'; })[0];
-    var alvo = prox || lista[lista.length - 1];
-    if (!alvo) { agCx.appendChild(el('p', 'ag-vazio', 'Nenhuma data marcada por enquanto. Quando houver, ela aparece aqui com a contagem regressiva.')); return; }
-    var st = estado(alvo);
-    var rot = { antes: 'Vem aí', hoje: 'É hoje!', depois: 'Já aconteceu' }[st];
-    agCx.appendChild(el('span', 'ag-estado ' + st, rot));
-    agCx.appendChild(el('h3', 'ag-tit', alvo.t));
-    agCx.appendChild(el('p', 'ag-info', dataExtenso(alvo) + '. ' + (alvo.info || '')));
-    if (st === 'antes') {
-      var c = el('div', 'cont'), n = {};
-      ['dias', 'horas', 'min', 'seg'].forEach(function (k) { var d = el('div'); n[k] = el('b', '', '00'); d.appendChild(n[k]); d.appendChild(el('span', '', k)); c.appendChild(d); });
-      agCx.appendChild(c);
-      var tick = function () {
-        var r = Math.max(0, eventoMs(alvo) - Date.now()), s = Math.floor(r / 1000);
-        n.dias.textContent = Math.floor(s / 86400); n.horas.textContent = pad(Math.floor(s % 86400 / 3600));
-        n.min.textContent = pad(Math.floor(s % 3600 / 60)); n.seg.textContent = pad(s % 60);
-        if (r <= 0) montaAgenda();
-      };
-      tick(); agTimer = setInterval(tick, 1000);
-    } else if (st === 'hoje') {
-      agCx.appendChild(el('p', 'ag-info', 'Hoje é dia! Venha viver essa com a gente.'));
-      setTimeout(montaAgenda, 60000);
-    }
-    if (st === 'depois') agCx.appendChild(el('p', 'ag-vazio', 'Próxima data: espaço aberto. Assim que for marcada, ela entra aqui com a contagem regressiva.'));
+  function hojeBR() { return new Date(Date.now() - 3 * 3600 * 1000).toISOString().slice(0, 10); }  // data de hoje em Brasília (UTC-3)
+  function eventoMs(e) { var d = e.data.split('-'), h = (e.hora || '00:00').split(':'); return Date.UTC(+d[0], +d[1] - 1, +d[2], +h[0] + 3, +h[1]); }
+  function diasAte(e) { return Math.round((Date.UTC.apply(null, e.data.split('-').map(function (x, i) { return i === 1 ? +x - 1 : +x; })) - Date.parse(hojeBR() + 'T00:00:00Z')) / 86400000); }
+  function dataExtenso(e) {
+    var d = e.data.split('-');
+    return +d[2] + ' de ' + MESES[+d[1] - 1] + ' de ' + d[0] + (e.hora ? ', às ' + e.hora.replace(':00', 'h').replace(':', 'h') : '');
   }
-  montaAgenda();
+  function horaCurta(e) { return e.hora ? e.hora.replace(':00', 'h').replace(':', 'h') : ''; }
+  // estado: antes (ainda vai acontecer), hoje (é hoje, já começou), depois (já passou)
+  function estadoEv(e) {
+    var agora = Date.now(), t = eventoMs(e), dias = diasAte(e);
+    if (agora < t) return dias <= 0 ? 'hoje-vem' : 'antes';
+    return dias === 0 ? 'hoje-foi' : 'depois';
+  }
+  function cartaoEvento(e, st, timers) {
+    var c = el('article', 'ev-card ' + st.split('-')[0]);
+    var dias = diasAte(e), rot;
+    if (st === 'antes') rot = dias === 1 ? 'É amanhã' + (e.hora ? ', às ' + horaCurta(e) : '') : 'Faltam ' + dias + ' dias';
+    else if (st === 'hoje-vem') rot = 'É hoje' + (e.hora ? ', às ' + horaCurta(e) : '') + '!';
+    else if (st === 'hoje-foi') rot = 'É hoje! Já começou' + (e.hora ? ' (a partir das ' + horaCurta(e) + ')' : '');
+    else rot = 'Já aconteceu';
+    c.appendChild(el('span', 'ag-estado ' + (st === 'depois' ? 'depois' : st === 'antes' ? '' : 'hoje'), rot));
+    c.appendChild(el('h3', 'ag-tit', e.t));
+    c.appendChild(el('p', 'ag-info', dataExtenso(e) + '. ' + (e.info || '')));
+    if (st === 'antes' || st === 'hoje-vem') {
+      var cont = el('div', 'cont'), n = {}, nomes = st === 'antes' ? ['dias', 'horas', 'min', 'seg'] : ['horas', 'min', 'seg'];
+      if (st === 'hoje-vem') cont.classList.add('tres');
+      nomes.forEach(function (k) { var d = el('div'); n[k] = el('b', '', '00'); d.appendChild(n[k]); d.appendChild(el('span', '', k)); cont.appendChild(d); });
+      c.appendChild(cont);
+      timers.push(function () {
+        var r = Math.max(0, eventoMs(e) - Date.now()), s = Math.floor(r / 1000);
+        if (n.dias) n.dias.textContent = Math.floor(s / 86400);
+        n.horas.textContent = pad(st === 'antes' ? Math.floor(s % 86400 / 3600) : Math.floor(s / 3600));
+        n.min.textContent = pad(Math.floor(s % 3600 / 60)); n.seg.textContent = pad(s % 60);
+        return r > 0;
+      });
+    }
+    if (st === 'depois' || st === 'hoje-foi') {
+      var fotos = e.p ? FOTOS.filter(function (f) { return f.p === e.p && f.src; }) : [];
+      var b = el('button', 'btn btn-azul ev-como', fotos.length ? 'Veja como foi' : 'Fotos em breve'); b.type = 'button';
+      if (fotos.length) b.addEventListener('click', function () { abreLista(fotos, 0); }); else b.disabled = true;
+      c.appendChild(b);
+    }
+    return c;
+  }
+  function montaEventos() {
+    clearInterval(agTimer); agCx.innerHTML = '';
+    var prox = [], pass = [];
+    EVENTOS.forEach(function (e) { (estadoEv(e) === 'depois' ? pass : prox).push(e); });
+    prox.sort(function (a, b) { return eventoMs(a) - eventoMs(b); });
+    pass.sort(function (a, b) { return eventoMs(b) - eventoMs(a); });
+    if (abaEv === null) abaEv = prox.length ? 'prox' : 'pass';
+    abasEv.innerHTML = '';
+    [['prox', 'Próximos (' + prox.length + ')'], ['pass', 'Já aconteceram (' + pass.length + ')']].forEach(function (x) {
+      var b = el('button', '', x[1]); b.type = 'button'; b.setAttribute('aria-pressed', abaEv === x[0]);
+      b.addEventListener('click', function () { abaEv = x[0]; montaEventos(); });
+      abasEv.appendChild(b);
+    });
+    var lista = abaEv === 'prox' ? prox : pass, timers = [];
+    if (!lista.length) {
+      agCx.appendChild(el('p', 'ag-vazio', abaEv === 'prox'
+        ? 'Nenhuma data marcada por enquanto. Quando houver, o evento aparece aqui com a contagem regressiva.'
+        : 'Ainda não há eventos passados por aqui.'));
+      return;
+    }
+    lista.forEach(function (e) { agCx.appendChild(cartaoEvento(e, estadoEv(e), timers)); });
+    if (timers.length) {
+      var tick = function () { var vivo = true; timers.forEach(function (f) { if (!f()) vivo = false; }); if (!vivo) montaEventos(); };
+      tick(); agTimer = setInterval(tick, 1000);
+    }
+  }
+  montaEventos();
 
   /* ---------- orçamento (mensagem pronta para o WhatsApp) ---------- */
   var escolhidos = [], opc = $('#opcoes'), btnW = $('#btnWhats');

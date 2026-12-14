@@ -9,7 +9,7 @@
 
   // Contato. Quando o número do WhatsApp estiver certo, escrever só os dígitos
   // com DDD e país. Exemplo: '5589999999999'. Vazio = botão mostra "em breve".
-  var CONTATO = { whatsapp: '', instagram: 'giramundo_pi' };
+  var CONTATO = { whatsapp: '', email: '', instagram: 'giramundo_pi' };
 
   // Fotos e artes da galeria. c = categoria: teatro, danca, cinema, eventos, infantil, aulas
   var FOTOS = [
@@ -293,6 +293,11 @@
   }
   ['#fNome', '#fCidade', '#fData'].forEach(function (s) { $(s).addEventListener('input', atualizaMsg); });
   atualizaMsg();
+  // ícones do rodapé: ativam sozinhos quando CONTATO tiver o número e o e-mail
+  var numW = (CONTATO.whatsapp || '').replace(/\D/g, '');
+  var icW = $('[data-rede=whatsapp]'), icE = $('[data-rede=email]');
+  if (numW) { icW.href = 'https://wa.me/' + numW; icW.target = '_blank'; icW.rel = 'noopener'; icW.classList.remove('off'); icW.setAttribute('aria-label', 'WhatsApp da Giramundo'); }
+  if (CONTATO.email) { icE.href = 'mailto:' + CONTATO.email; icE.classList.remove('off'); icE.setAttribute('aria-label', 'E-mail da Giramundo'); }
   $('#linkInsta').href = 'https://www.instagram.com/' + CONTATO.instagram + '/';
 
   /* ---------- confete no logo do topo e revelar ao rolar ---------- */

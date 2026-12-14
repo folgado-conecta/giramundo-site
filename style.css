@@ -155,6 +155,11 @@ em{font-style:normal;color:var(--am)}
 .rod-nome{font-weight:800;color:#fff;font-size:1.2rem}
 .rod-tit{font-weight:700;color:var(--am);margin-bottom:6px}
 .rodape .ab{color:#8fa9bf}
+.redes-rod{display:flex;gap:12px;list-style:none;margin:10px 0 12px}
+.redes-rod a{width:48px;height:48px;border-radius:50%;border:2px solid #ffffff55;display:flex;align-items:center;justify-content:center;color:#fff;transition:background .2s,transform .2s,color .2s}
+.redes-rod a:hover{background:var(--am);color:var(--es);border-color:var(--am);transform:translateY(-3px)}
+.redes-rod a.off{opacity:.55}
+.redes-rod svg{width:24px;height:24px}
 .rod-fim{text-align:center;font-size:.82rem;margin-top:34px;color:#8fa9bf}
 /* lightbox */
 .lb{position:fixed;inset:0;z-index:200;background:#07141fee;display:flex;align-items:center;justify-content:center;padding:56px 10px 20px}

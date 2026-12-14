@@ -242,6 +242,52 @@
   $('#btnDestDocs').addEventListener('click', function () { abreLista(DOCS, 0); });
   $('[data-abre=destaque]').addEventListener('click', function () { var l = doroteiaFotos(); abreLista(l, 1 < l.length ? 1 : 0); });
 
+  /* ---------- mosaico do início: fotos arrastáveis ---------- */
+  (function () {
+    var hero = $('.hero'), zTop = 10, dica = $('.dica-arrasta');
+    function fotoDoMini(src) {
+      var comArq = FOTOS.filter(function (f) { return f.src; });
+      for (var i = 0; i < comArq.length; i++) if (src.indexOf(comArq[i].mini) >= 0) return [comArq, i];
+      return null;
+    }
+    function abreFoto(img) { var r = fotoDoMini(img.getAttribute('src')); if (r) abreLista(r[0], r[1]); }
+    $$('.mo').forEach(function (m) {
+      var ox = 0, oy = 0, sx, sy, bx, by, vx = 0, vy = 0, ult, mexeu = false, inercia;
+      function aplica() { m.style.translate = ox + 'px ' + oy + 'px'; }
+      m.addEventListener('pointerdown', function (e) {
+        if (e.button > 0) return;
+        cancelAnimationFrame(inercia);
+        m.setPointerCapture(e.pointerId); m.classList.add('arrastado', 'pegou'); m.style.zIndex = ++zTop;
+        sx = e.clientX; sy = e.clientY; bx = ox; by = oy; mexeu = false; vx = vy = 0; ult = e.timeStamp;
+        var r = m.getBoundingClientRect(), h = hero.getBoundingClientRect();
+        m._lim = { x0: h.left + 70 - (r.right - ox), x1: h.right - 70 - (r.left - ox), y0: h.top + 70 - (r.bottom - oy), y1: h.bottom - 70 - (r.top - oy) };
+      });
+      m.addEventListener('pointermove', function (e) {
+        if (!m.hasPointerCapture(e.pointerId)) return;
+        var dx = e.clientX - sx, dy = e.clientY - sy;
+        if (!mexeu && Math.abs(dx) + Math.abs(dy) > 6) { mexeu = true; if (dica) dica.classList.add('some'); }
+        if (!mexeu) return;
+        var nx = Math.max(m._lim.x0, Math.min(m._lim.x1, bx + dx)), ny = Math.max(m._lim.y0, Math.min(m._lim.y1, by + dy));
+        var dt = Math.max(1, e.timeStamp - ult); vx = (nx - ox) / dt * 16; vy = (ny - oy) / dt * 16; ult = e.timeStamp;
+        ox = nx; oy = ny; aplica(); m.style.rotate = Math.max(-12, Math.min(12, vx * 0.8)) + 'deg';
+      });
+      function solta() {
+        m.classList.remove('pegou'); m.style.rotate = '0deg';
+        if (!mexeu) return;
+        (function passo() {
+          vx *= 0.92; vy *= 0.92;
+          var nx = Math.max(m._lim.x0, Math.min(m._lim.x1, ox + vx)), ny = Math.max(m._lim.y0, Math.min(m._lim.y1, oy + vy));
+          if (nx !== ox + vx) vx *= -0.4; if (ny !== oy + vy) vy *= -0.4;
+          ox = nx; oy = ny; aplica();
+          if (Math.abs(vx) + Math.abs(vy) > 0.4) inercia = requestAnimationFrame(passo);
+        })();
+      }
+      m.addEventListener('pointerup', function (e) { var foi = mexeu; solta(); if (!foi) abreFoto(m); });
+      m.addEventListener('pointercancel', solta);
+      m.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abreFoto(m); } });
+    });
+  })();
+
   /* ---------- vídeos ---------- */
   var vbox = $('#videos');
   VIDEOS.forEach(function (v) {

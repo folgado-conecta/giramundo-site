@@ -71,6 +71,12 @@ em{font-style:normal;color:var(--am)}
 .mo2{left:30%;top:60px;transform:rotate(4deg);animation-delay:-2s;z-index:2}
 .mo3{right:2%;top:0;transform:rotate(9deg);animation-delay:-4s}
 @keyframes flut{50%{translate:0 -12px}}
+.mo{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;transition:rotate .35s,scale .2s,box-shadow .2s}
+.mo.arrastado{animation:none}
+.mo.pegou{cursor:grabbing;scale:1.07;box-shadow:0 26px 50px #0f2a4399;transition:scale .2s,box-shadow .2s}
+.dica-arrasta{position:absolute;left:0;right:0;bottom:-6px;text-align:center;font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#ffffffcc;pointer-events:none;animation:pulsa 2s ease-in-out infinite;z-index:5}
+.dica-arrasta.some{opacity:0;animation:none;transition:opacity .4s}
+@keyframes pulsa{50%{opacity:.4}}
 /* quem somos */
 .cit{border-left:6px solid var(--az);padding:6px 0 6px 20px;font-size:1.25rem;font-weight:500}
 .cit cite{display:block;font-size:.82rem;font-style:normal;color:var(--mu);margin-top:10px}
